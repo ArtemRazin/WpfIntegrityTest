@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <RootNamespace>WpfIntegrityTest</RootNamespace>
+    <AssemblyName>WpfIntegrityTest</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ArmDot.Client" Version="*" />
+    <PackageReference Include="ArmDot.Engine.MSBuildTasks" Version="*" />
+  </ItemGroup>
+
+  <Target Name="Protect" AfterTargets="AfterCompile" BeforeTargets="BeforePublish">
+    <ItemGroup>
+      <Assemblies Include="$(ProjectDir)$(IntermediateOutputPath)$(TargetFileName)"
+                  CreatePDB="true" />
+    </ItemGroup>
+    <ArmDot.Engine.MSBuildTasks.ObfuscateTask
+      Inputs="@(Assemblies)"
+      ReferencePaths="@(_ResolveAssemblyReferenceResolvedFiles->'%(RootDir)%(Directory)')"
+      SkipAlreadyObfuscatedAssemblies="true" />
+  </Target>
+
+</Project>

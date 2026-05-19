@@ -1,0 +1,11 @@
+<Window x:Class="WpfIntegrityTest.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WpfIntegrityTest" Height="200" Width="320">
+    <Grid>
+        <Button Content="Click me"
+                Width="120" Height="32"
+                HorizontalAlignment="Center" VerticalAlignment="Center"
+                Click="OnButtonClick" />
+    </Grid>
+</Window>
